@@ -1,0 +1,35 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+# ===== Requirement Analysis =====
+def quadratic_weather_model(t, a, b, c):
+    return a * (t**2) + b * t + c
+
+# ===== System Design =====
+coefficients = [
+    (-0.15, 1.5, 28),  # Iteration 1 (higher curve)
+    (-0.18, 1.5, 26),  # Iteration 2
+    (-0.20, 1.5, 24),  # Iteration 3 (final, lowest curve)
+]
+times = np.linspace(0, 24, 200)  # smooth curve
+
+# ===== Implementation =====
+plt.figure(figsize=(7, 5))
+for i, (a, b, c) in enumerate(coefficients, start=1):
+    temps = [quadratic_weather_model(t, a, b, c) for t in times]
+    
+    # ===== Testing =====
+    print(f"Iteration {i}: a={a}, b={b}, c={c}")
+    for t in [0, 6, 12, 18, 24]:
+        temp = quadratic_weather_model(t, a, b, c)
+        print(f"  Time: {t} hrs -> Temp: {temp:.2f}°C")
+    
+    # ===== Deployment =====
+    plt.plot(times, temps, label=f"Iteration {i}")
+
+plt.title("Iterative Model - Weather Prediction (Curves)")
+plt.xlabel("Time (hours)")
+plt.ylabel("Temperature (°C)")
+plt.grid(True, linestyle="--", alpha=0.6)
+plt.legend()
+plt.show()
