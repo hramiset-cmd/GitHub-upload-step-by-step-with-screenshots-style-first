@@ -33,4 +33,10 @@ plt.xlabel("Time (hours)")
 plt.ylabel("Temperature (°C)")
 plt.grid(True, linestyle="--", alpha=0.6)
 plt.legend()
+
+# ===== Save the figure =====
+plt.savefig("weather_prediction_sprints.png", dpi=300, bbox_inches='tight')
+
+# ===== Show the plot =====
 plt.show()
+
