@@ -1,5 +1,10 @@
 import matplotlib.pyplot as plt
 import numpy as np
+import os
+
+# ====== Create output directory if it doesn't exist ======
+output_dir = "output"
+os.makedirs(output_dir, exist_ok=True)
 
 # ===== Requirement Analysis =====
 def quadratic_weather_model(t, a, b, c):
@@ -33,10 +38,13 @@ plt.ylabel("Temperature (°C)")
 plt.grid(True, linestyle="--", alpha=0.6)
 plt.legend()
 
-# ===== Save the figure =====
-plt.savefig("incremental_weather_prediction.png", dpi=300, bbox_inches='tight')
+# ===== Save the figure permanently to the 'output' directory =====
+file_path = os.path.join(output_dir, "incremental_weather_prediction.png")
+plt.savefig(file_path, dpi=300, bbox_inches='tight')
+print(f"Graph saved permanently at: {file_path}")
 
 # ===== Show the plot =====
 plt.show()
+
 
 
